@@ -67,3 +67,51 @@ INSERT INTO registro_objeto (
 ('Calculadora cientifica gris', 'Dispositivos electronicos', 'extraviado', '2026-11-19', 'reclamado', 'Solicito devolucion con carnet', '2026-11-20', 8, 8),
 ('Folder con apuntes de calculo', 'Documentos', 'encontrado', '2026-11-20', 'entregado', 'Entregado a su duena', '2026-11-21', 9, 1),
 ('Chaqueta deportiva azul marino', 'Ropa', 'encontrado', '2026-11-21', 'reportado', NULL, NULL, 10, 10);
+
+/*consultas*/
+
+INSERT INTO registro_objeto (
+    descripcion, categoria, tipo_reporte, fecha_registro,
+    estado, solicitud_recuperacion, fecha_solicitud, id_propietario, id_ubicacion
+) VALUES (
+    'Paraguas negro pegable',
+    'Accesorios',
+    'encontrado',
+    '2026-11-22',
+    'encontrado',
+    NULL,
+    NULL,
+    1,
+    9
+);
+
+SELECT r.id_objeto, r.descripcion, r.categoria, r.tipo_reporte,
+       r.fecha_registro, r.estado, u.nombre_lugar AS ubicacion
+FROM registro_objeto r
+JOIN ubicacion u ON r.id_ubicacion = u.id_ubicacion
+WHERE r.categoria = 'Documentos';
+
+SELECT r.id_objeto, r.descripcion, r.categoria, r.tipo_reporte,
+       r.fecha_registro, r.estado, u.nombre_lugar AS ubicacion
+FROM registro_objeto r
+JOIN ubicacion u ON r.id_ubicacion = u.id_ubicacion
+Where r.fecha_registro = '2026-11-18';
+
+SELECT r.id_objeto, r.descripcion, r.categoria, r.tipo_reporte,
+       r.fecha_registro, r.estado, u.nombre_lugar AS ubicacion
+FROM registro_objeto r
+JOIN ubicacion u ON r.id_ubicacion = u.id_ubicacion
+WHERE u.nombre_lugar = 'Biblioteca Central';
+
+UPDATE registro_objeto 
+SET solicitud_recuperacion = 'Presento documento de identidad para reclamo',
+    fecha_solicitud = '2026-11-23',
+    estado = 'reclamado'
+WHERE id_objeto = 2;
+
+SELECT r.id_objeto, r.descripcion, r.estado,
+       r.solicitud_recuperacion, r.fecha_solicitud,
+       p.nombre, p.apellido, p.telefono
+FROM registro_objeto r
+JOIN propietario p ON r.id_propietario = p.id_propietario
+WHERE  r.solicitud_recuperacion IS NOT NULL;
