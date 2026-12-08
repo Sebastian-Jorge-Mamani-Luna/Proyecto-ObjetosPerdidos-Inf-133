@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 {% block title %}Inicio - Lista Principal (Página 2){% endblock %}
 
@@ -20,6 +19,7 @@
                 <th>Fecha</th>
                 <th>Estado Actual</th>
                 <th>Ubicación</th>
+                <th>Acciones (JWT)</th>
             </tr>
         </thead>
 
@@ -33,10 +33,31 @@
                 <td>{{ item.fecha_registro }}</td>
                 <td>{{ item.estado }}</td>
                 <td>{{ item.nombre_lugar }}</td>
+                <td>
+                    <div class="d-flex align-items-center gap-1">
+                        <!-- SELECTOR DE ESTADO -->
+                        <select class="form-select form-select-sm" id="selectEstado_{{ item.id_objeto }}" style="width: 125px;">
+                            <option value="reportado" {% if item.estado == 'reportado' %}selected{% endif %}>Reportado</option>
+                            <option value="encontrado" {% if item.estado == 'encontrado' %}selected{% endif %}>Encontrado</option>
+                            <option value="reclamado" {% if item.estado == 'reclamado' %}selected{% endif %}>Reclamado</option>
+                            <option value="entregado" {% if item.estado == 'entregado' %}selected{% endif %}>Entregado</option>
+                        </select>
+
+                        <!-- BOTÓN ACTUALIZAR -->
+                        <button class="btn btn-warning btn-sm text-dark fw-bold" onclick="actualizarEstadoObjeto('{{ item.id_objeto }}')">
+                            Actualizar
+                        </button>
+
+                    </div>
+                </td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
 </div>
 
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/gestionObjetos.js') }}"></script>
 {% endblock %}
