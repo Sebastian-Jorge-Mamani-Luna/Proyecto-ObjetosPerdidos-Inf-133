@@ -115,3 +115,41 @@ SELECT r.id_objeto, r.descripcion, r.estado,
 FROM registro_objeto r
 JOIN propietario p ON r.id_propietario = p.id_propietario
 WHERE  r.solicitud_recuperacion IS NOT NULL;
+
+/* Actualiza el estado de un objeto */
+UPDATE registro_objeto
+SET estado = 'entregado'
+WHERE id_objeto = 2;
+
+/* Muestra la Cantidad de objetos agrupados por cada estado */
+SELECT estado, COUNT(*) AS total_objetos
+FROM registro_objeto
+GROUP BY estado;
+
+/* Muestra el total de objetos recuperados y pendientes */
+SELECT 'recuperado' AS situacion, COUNT(*) AS cantidad
+FROM registro_objeto
+WHERE estado = 'entregado'
+UNION ALL
+SELECT 'pendiente' AS situacion, COUNT(*) AS cantidad
+FROM registro_objeto
+WHERE estado <> 'entregado';
+
+/* Muestra los lugares ordenados de mayor a menor segun la cantidad de reportes*/
+SELECT u.nombre_lugar AS ubicacion, COUNT(r.id_objeto) AS total_reportes
+FROM ubicacion u
+JOIN registro_objeto r ON u.id_ubicacion = r.id_ubicacion
+GROUP BY u.id_ubicacion, u.nombre_lugar
+ORDER BY total_reportes DESC;
+
+/* Muestra por ubicacion la cantidad total de reportes, recuperado y pendientes */
+SELECT u.nombre_lugar AS ubicacion,
+COUNT(r.id_objeto) AS total_reportes,
+(SELECT COUNT(*) FROM registro_objeto r2
+WHERE r2.id_ubicacion = u.id_ubicacion AND r2.estado = 'entregado') AS objetos_recuperados,
+(SELECT COUNT(*) FROM registro_objeto r3
+WHERE r3.id_ubicacion = u.id_ubicacion AND r3.estado <> 'entregado') AS objetos_pendientes
+FROM ubicacion u
+JOIN registro_objeto r ON u.id_ubicacion = r.id_ubicacion
+GROUP BY u.id_ubicacion, u.nombre_lugar
+ORDER BY total_reportes DESC;
