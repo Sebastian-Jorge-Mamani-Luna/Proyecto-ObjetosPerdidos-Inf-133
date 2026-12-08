@@ -1,1 +1,63 @@
 <!-- SEBAS ORIHUELA -->
+ {% extends "base.html" %}
+{% block title %}Registrar Nuevo Objeto (Página 3){% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📝 Formulario de Registro de Objeto</h4>
+            </div>
+            <div class="card-body">
+                <form id="formularioNuevoObjeto">
+                    <div class="mb-3">
+                        <label class="form-label">Descripción del Objeto</label>
+                        <input type="text" class="form-control" id="cajaDescripcion" placeholder="Ej: Mochila negra marca Adidas" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Categoría</label>
+                            <select class="form-select" id="comboCategoria" required>
+                                <option value="Documentos">Documentos</option>
+                                <option value="Mochilas">Mochilas</option>
+                                <option value="Dispositivos electronicos">Dispositivos Electrónicos</option>
+                                <option value="Llaves y accesorios">Llaves y Accesorios</option>
+                                <option value="Ropa">Ropa</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tipo de Reporte</label>
+                            <select class="form-select" id="comboTipoReporte" required>
+                                <option value="extraviado">Extraviado</option>
+                                <option value="encontrado">Encontrado</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Fecha de Registro</label>
+                            <input type="date" class="form-control" id="cajaFecha" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ubicación (Lugar)</label>
+                            <select class="form-select" id="comboUbicacion" required>
+                                <option value="1">Biblioteca Central</option>
+                                <option value="2">Edificio de Laboratorios</option>
+                                <option value="3">Monoblock Central</option>
+                                <option value="4">Coliseo Universitario</option>
+                                <option value="5">Cafetería Central</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Guardar Objeto en BD (JWT)</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/nuevoObjeto.js') }}"></script>
+{% endblock %}
