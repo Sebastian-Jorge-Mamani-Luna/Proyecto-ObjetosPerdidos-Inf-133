@@ -66,30 +66,28 @@ def apiLogin():
 
 
 #----------------------------------------JAFET-------------------------
-def crearObjetoExtraviado(descripcion, categoria, tipoReporte, fechaRegistr, estado, solicitudRecuperacion, fechaSolicitud, idPropietario, idUbicacion):
-    conexion = none
-    try:
-        conexion = obtenerConexion()
-        cursor = conexion.cursor()
-        consultaSql = """INSERT INTO registro_objeto (
-                descripcion, categoria, tipo_reporte, fecha_registro,
-                estado, solicitud_recuperacion, fecha_solicitud, id_propietario, id_ubicacion
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s);"""
-        cursor.execute(consultaSql, (
-            descripcion, categoria, tipoReporte, fechaRegistro,
-            estado, solicitudRecuperacion, fechaSolicitud, idPropietario, idUbicacion
-        ))
-        conexion.commit()
-        cursor.close()
-        return True
-    except Exception as errorInsertar:
-        print(f"Error al registrar objeto: {errorInsertar}")
-        if conexion:
-            conexion.rollback()
-        return False
-    finally:
-        if conexion and conexion.is_connected():
-            conexion.close()
+@app.route('/api/objetos', methods=['POST'])
+@jwt_required()
+def apiCrearObjeto():
+    """Registra un nuevo objeto extraviado o encontrado."""
+    datos = request.get_json()
+    if not datos:
+        return jsonify({"mensaje": "Datos no proporcionados"}), 400
+
+    creado = db.crearObjetoExtraviado(
+        datos.get("descripcion"),
+        datos.get("categoria"),
+        datos.get("tipoReporte"),
+        datos.get("fechaRegistro"),
+        datos.get("estado", "reportado"),
+        datos.get("solicitudRecuperacion", None),
+        datos.get("fechaSolicitud", None),
+        datos.get("idPropietario", 1),
+        datos.get("idUbicacion", 1)
+    )
+    if creado:
+        return jsonify({"mensaje": "Objeto registrado con éxito"}), 201
+    return jsonify({"mensaje": "Error al registrar objeto"}), 500
 
 #----------------------------------------NOEMI-------------------------
 
