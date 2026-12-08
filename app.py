@@ -66,17 +66,30 @@ def apiLogin():
 
 
 #----------------------------------------JAFET-------------------------
-
-
-
-
-
-
-
-
-
-
-
+def crearObjetoExtraviado(descripcion, categoria, tipoReporte, fechaRegistr, estado, solicitudRecuperacion, fechaSolicitud, idPropietario, idUbicacion):
+    conexion = none
+    try:
+        conexion = obtenerConexion()
+        cursor = conexion.cursor()
+        consultaSql = """INSERT INTO registro_objeto (
+                descripcion, categoria, tipo_reporte, fecha_registro,
+                estado, solicitud_recuperacion, fecha_solicitud, id_propietario, id_ubicacion
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s);"""
+        cursor.execute(consultaSql, (
+            descripcion, categoria, tipoReporte, fechaRegistro,
+            estado, solicitudRecuperacion, fechaSolicitud, idPropietario, idUbicacion
+        ))
+        conexion.commit()
+        cursor.close()
+        return True
+    except Exception as errorInsertar:
+        print(f"Error al registrar objeto: {errorInsertar}")
+        if conexion:
+            conexion.rollback()
+        return False
+    finally:
+        if conexion and conexion.is_connected():
+            conexion.close()
 
 #----------------------------------------NOEMI-------------------------
 
