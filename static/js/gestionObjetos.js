@@ -37,3 +37,37 @@ function actualizarEstadoObjeto(idObjeto) {
         alert("Error de conexión al actualizar el estado.");
     });
 }
+
+function eliminarObjeto(idObjeto) {
+    var token = localStorage.getItem("tokenJwt");
+
+    if (!token) {
+        alert("⚠️ ACCESO DENEGADO: Debes iniciar sesión con JWT para eliminar registros.");
+        window.location.href = "/login";
+        return;
+    }
+
+    if (!confirm("¿Estás seguro de eliminar el objeto ID " + idObjeto + "?")) {
+        return;
+    }
+
+    fetch("/api/objetos/" + idObjeto, {
+        method: "DELETE",
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    })
+    .then(function(respuesta) {
+        return respuesta.json().then(function(datos) {
+            if (respuesta.ok) {
+                alert(datos.mensaje);
+                window.location.reload();
+            } else {
+                alert("Error: " + (datos.mensaje || "No autorizado"));
+            }
+        });
+    })
+    .catch(function(error) {
+        alert("Error de conexión al eliminar.");
+    });
+}
