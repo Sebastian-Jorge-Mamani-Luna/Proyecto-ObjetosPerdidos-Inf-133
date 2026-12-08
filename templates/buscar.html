@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Consultar Objetos con Filtros (Página 5){% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-3">🔍 Consulta y Filtros de Objetos</h2>
+
+<div class="card shadow p-3 mb-4 bg-white">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Filtrar por Categoría</label>
+            <select class="form-select" id="filtroCategoria">
+                <option value="">-- Todas las Categorías --</option>
+                <option value="Documentos">Documentos</option>
+                <option value="Mochilas">Mochilas</option>
+                <option value="Dispositivos electronicos">Dispositivos Electrónicos</option>
+                <option value="Llaves y accesorios">Llaves y Accesorios</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Filtrar por Fecha</label>
+            <input type="date" class="form-control" id="filtroFecha">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Filtrar por Ubicación</label>
+            <select class="form-select" id="filtroUbicacion">
+                <option value="">-- Todas las Ubicaciones --</option>
+                <option value="Biblioteca Central">Biblioteca Central</option>
+                <option value="Edificio de Laboratorios">Edificio de Laboratorios</option>
+                <option value="Monoblock Central">Monoblock Central</option>
+                <option value="Coliseo Universitario">Coliseo Universitario</option>
+            </select>
+        </div>
+    </div>
+    <div class="mt-3 text-end">
+        <button class="btn btn-secondary btn-sm" id="botonLimpiar">Limpiar Filtros</button>
+        <button class="btn btn-primary btn-sm" id="botonBuscar">Buscar</button>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Descripción</th>
+                <th>Categoría</th>
+                <th>Tipo</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Ubicación</th>
+            </tr>
+        </thead>
+        <tbody id="tablaResultadosFiltro">
+            <tr>
+                <td colspan="7" class="text-center text-muted">Aplica un filtro para buscar objetos.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/buscar.js') }}"></script>
+{% endblock %}
