@@ -138,6 +138,29 @@ def crearObjetoExtraviado(descripcion, categoria, tipoReporte, fechaRegistro, es
 
 
 #----------------------------------------NOEMI-------------------------
+def obtenerEstadisticasReportes():
+    conexion = None
+    try:
+        conexion = obtenerConexion()
+        cursor = conexion.cursor(dictionary=True)
+        cursor.execute("SELECT COUNT(*) AS totalRegistros FROM registro_objeto;")
+        resTotal = cursor.fetchone()
+        cursor.execute("SELECT COUNT(*) AS totalRecuperados FROM registro_objeto WHERE estado = 'entregado';")
+        resRec = cursor.fetchone()
+        cursor.execute("SELECT COUNT(*) AS totalPendientes FROM registro_objeto WHERE estado <> 'entregado';")
+        resPen = cursor.fetchone()
+        cursor.execute("SELECT COUNT(*) AS totalExtraviados FROM registro_objeto WHERE tipo_reporte = 'extraviado';")
+        resExt = cursor.fetchone()
+        cursor.close()
+        return {
+            "totalRegistros": resTotal["totalRegistros"],
+            "totalRecuperados": resRec["totalRecuperados"],
+            "totalPendientes": resPen["totalPendientes"],
+            "totalExtraviados": resExt["totalExtraviados"]
+        }
 
+    finally:
+        if conexion and conexion.is_connected():
+            conexion.close()
 
 
