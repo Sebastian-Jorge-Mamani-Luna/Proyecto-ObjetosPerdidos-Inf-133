@@ -1,1 +1,25 @@
-<!-- NOEMI -->
+{% extends "base.html" %}
+{% block title %}Reportes{% endblock %}
+
+{% block content %}
+<h2>Reportes y Estadísticas</h2>
+<h4>Reporte por Ubicación</h4>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ubicación</th>
+            <th>Total Reportes</th>
+            <th>Recuperados</th>
+            <th>Pendientes</th>
+        </tr>
+    </thead>
+
+    <tbody id="tablaReporteLugares">
+        <tr>
+            <td colspan="4">Cargando información...</td>
+        </tr>
+    </tbody>
+</table>
+
+{% endblock %}
