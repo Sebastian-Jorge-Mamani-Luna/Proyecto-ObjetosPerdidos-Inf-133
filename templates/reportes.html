@@ -1,56 +1,62 @@
 {% extends "base.html" %}
-{% block title %}Reportes y Estadísticas{% endblock %}
+{% block title %}Reportes y Estadísticas (Página 4){% endblock %}
 
 {% block content %}
+<h2 class="fw-bold mb-3">📊 Panel de Estadísticas (Requisito 5)</h2>
 
-<h2 class="mb-3">Panel de Estadísticas</h2>
-<div class="row mb-4">
+<div class="row g-4 mb-4">
     <div class="col-md-3">
-        <div class="card p-3">
-            <h6>Total Registros</h6>
+        <div class="card text-white bg-primary shadow text-center p-3">
+            <h6>TOTAL REGISTROS</h6>
             <h2 id="tarjetaTotal">0</h2>
         </div>
     </div>
-
     <div class="col-md-3">
-        <div class="card p-3">
-            <h6>Recuperados</h6>
+        <div class="card text-white bg-success shadow text-center p-3">
+            <h6>RECUPERADOS (ENTREGADOS)</h6>
             <h2 id="tarjetaRecuperados">0</h2>
         </div>
     </div>
-
     <div class="col-md-3">
-        <div class="card p-3">
-            <h6>Pendientes</h6>
+        <div class="card text-white bg-warning text-dark shadow text-center p-3">
+            <h6>OBJETOS PENDIENTES</h6>
             <h2 id="tarjetaPendientes">0</h2>
         </div>
     </div>
-
     <div class="col-md-3">
-        <div class="card p-3">
-            <h6>Extraviados</h6>
+        <div class="card text-white bg-secondary shadow text-center p-3">
+            <h6>EXTRAVIADOS</h6>
             <h2 id="tarjetaExtraviados">0</h2>
         </div>
     </div>
 </div>
 
-<h4>Reporte por Ubicación</h4>
+<div class="card shadow mb-4">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">📍 Reporte por Ubicación (Lugares con Mayor Cantidad de Reportes)</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Ubicación / Lugar</th>
+                        <th>Total Reportes</th>
+                        <th>Recuperados (Entregados)</th>
+                        <th>Pendientes</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaReporteLugares">
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">Cargando reporte de la base de datos...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Ubicación</th>
-            <th>Total Reportes</th>
-            <th>Recuperados</th>
-            <th>Pendientes</th>
-        </tr>
-    </thead>
-
-    <tbody id="tablaReporteLugares">
-        <tr>
-            <td colspan="4">Cargando información...</td>
-        </tr>
-    </tbody>
-</table>
-
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reportes.js') }}"></script>
 {% endblock %}
