@@ -1,8 +1,39 @@
 {% extends "base.html" %}
-{% block title %}Reportes{% endblock %}
+{% block title %}Reportes y Estadísticas{% endblock %}
 
 {% block content %}
-<h2>Reportes y Estadísticas</h2>
+
+<h2 class="mb-3">Panel de Estadísticas</h2>
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h6>Total Registros</h6>
+            <h2 id="tarjetaTotal">0</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h6>Recuperados</h6>
+            <h2 id="tarjetaRecuperados">0</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h6>Pendientes</h6>
+            <h2 id="tarjetaPendientes">0</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h6>Extraviados</h6>
+            <h2 id="tarjetaExtraviados">0</h2>
+        </div>
+    </div>
+</div>
+
 <h4>Reporte por Ubicación</h4>
 
 <table class="table">
