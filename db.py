@@ -64,6 +64,27 @@ def obtenerObjetos():
             conexion.close()
 
 
+def actualizarEstadoObjeto(idObjeto, nuevoEstado):
+    """Requisito 4: Actualiza el estado del objeto."""
+    conexion = None
+    try:
+        conexion = obtenerConexion()
+        cursor = conexion.cursor()
+        consultaSql = "UPDATE registro_objeto SET estado = %s WHERE id_objeto = %s;"
+        cursor.execute(consultaSql, (nuevoEstado, idObjeto))
+        conexion.commit()
+        cursor.close()
+        return True
+    except Exception as errorActualizar:
+        print(f"Error al actualizar estado: {errorActualizar}")
+        if conexion:
+            conexion.rollback()
+        return False
+    finally:
+        if conexion and conexion.is_connected():
+            conexion.close()
+
+
 
 #----------------------------------------JAFET-------------------------
 
