@@ -34,7 +34,34 @@ def verificarUsuario(nombreUsuario, claveAcceso):
             conexion.close()
 
 
-#----------------------------------------EVER-------------------------
+def obtenerObjetos():
+    """Obtiene la lista completa de objetos registrados formateando fechas."""
+    conexion = None
+    try:
+        conexion = obtenerConexion()
+        cursor = conexion.cursor(dictionary=True)
+        consultaSql = """
+            SELECT r.id_objeto, r.descripcion, r.categoria, r.tipo_reporte,
+                   DATE_FORMAT(r.fecha_registro, '%Y-%m-%d') AS fecha_registro,
+                   r.estado, r.solicitud_recuperacion,
+                   DATE_FORMAT(r.fecha_solicitud, '%Y-%m-%d') AS fecha_solicitud,
+                   CONCAT(p.nombre, ' ', p.apellido) AS propietario,
+                   u.nombre_lugar
+            FROM registro_objeto r
+            INNER JOIN propietario p ON r.id_propietario = p.id_propietario
+            INNER JOIN ubicacion u ON r.id_ubicacion = u.id_ubicacion
+            ORDER BY r.fecha_registro DESC;
+        """
+        cursor.execute(consultaSql)
+        listaObjetos = cursor.fetchall()
+        cursor.close()
+        return listaObjetos
+    except Exception as errorConsulta:
+        print(f"Error al obtener objetos: {errorConsulta}")
+        return []
+    finally:
+        if conexion and conexion.is_connected():
+            conexion.close()
 
 
 
