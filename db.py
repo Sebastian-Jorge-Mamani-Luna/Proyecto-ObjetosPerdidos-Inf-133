@@ -85,6 +85,27 @@ def actualizarEstadoObjeto(idObjeto, nuevoEstado):
             conexion.close()
 
 
+def eliminarObjeto(idObjeto):
+    """Elimina un objeto registrado por su idObjeto."""
+    conexion = None
+    try:
+        conexion = obtenerConexion()
+        cursor = conexion.cursor()
+        consultaSql = "DELETE FROM registro_objeto WHERE id_objeto = %s;"
+        cursor.execute(consultaSql, (idObjeto,))
+        conexion.commit()
+        cursor.close()
+        return True
+    except Exception as errorEliminar:
+        print(f"Error al eliminar objeto: {errorEliminar}")
+        if conexion:
+            conexion.rollback()
+        return False
+    finally:
+        if conexion and conexion.is_connected():
+            conexion.close()
+
+
 
 #----------------------------------------JAFET-------------------------
 

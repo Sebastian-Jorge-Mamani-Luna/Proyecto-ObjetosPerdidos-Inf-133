@@ -72,6 +72,16 @@ def apiActualizarEstado(idObjeto):
     return jsonify({"mensaje": "Error al actualizar estado"}), 500
 
 
+@app.route('/api/objetos/<int:idObjeto>', methods=['DELETE'])
+@jwt_required()
+def apiEliminarObjeto(idObjeto):
+    """Elimina un objeto especifico de la BD."""
+    eliminado = db.eliminarObjeto(idObjeto)
+    if eliminado:
+        return jsonify({"mensaje": f"Objeto {idObjeto} eliminado correctamente"}), 200
+    return jsonify({"mensaje": "No se pudo eliminar el objeto"}), 500
+
+
 
 #-----------------------------SEBAS ORIHUELA-------------------------
 
