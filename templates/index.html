@@ -1,1 +1,76 @@
-<!-- EVER -->
+{% extends "base.html" %}
+{% block title %}Inicio - Lista Principal (Página 2){% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>📋 Lista de Objetos Registrados</h2>
+    <a href="/nuevo" class="btn btn-success">+ Registrar Nuevo Objeto</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Descripción</th>
+                <th>Categoría</th>
+                <th>Tipo</th>
+                <th>Fecha</th>
+                <th>Estado Actual</th>
+                <th>Ubicación</th>
+                <th>Acciones (JWT)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in objetos %}
+            <tr>
+                <td>{{ item.id_objeto }}</td>
+                <td>{{ item.descripcion }}</td>
+                <td>{{ item.categoria }}</td>
+                <td>
+                    <span class="badge {% if item.tipo_reporte == 'encontrado' %}bg-info{% else %}bg-secondary{% endif %}">
+                        {{ item.tipo_reporte }}
+                    </span>
+                </td>
+                <td>{{ item.fecha_registro }}</td>
+                <td>
+                    <span class="badge {% if item.estado == 'entregado' %}bg-success{% elif item.estado == 'reclamado' %}bg-warning{% else %}bg-primary{% endif %}">
+                        {{ item.estado }}
+                    </span>
+                </td>
+                <td>{{ item.nombre_lugar }}</td>
+                <td>
+                    <div class="d-flex align-items-center gap-1">
+                        <!-- SELECTOR DE ESTADO -->
+                        <select class="form-select form-select-sm" id="selectEstado_{{ item.id_objeto }}" style="width: 125px;">
+                            <option value="reportado" {% if item.estado == 'reportado' %}selected{% endif %}>Reportado</option>
+                            <option value="encontrado" {% if item.estado == 'encontrado' %}selected{% endif %}>Encontrado</option>
+                            <option value="reclamado" {% if item.estado == 'reclamado' %}selected{% endif %}>Reclamado</option>
+                            <option value="entregado" {% if item.estado == 'entregado' %}selected{% endif %}>Entregado</option>
+                        </select>
+                        
+                        <!-- BOTÓN ACTUALIZAR -->
+                        <button class="btn btn-warning btn-sm text-dark fw-bold" onclick="actualizarEstadoObjeto('{{ item.id_objeto }}')">
+                            Actualizar
+                        </button>
+
+                        <!-- BOTÓN ELIMINAR -->
+                        <button class="btn btn-danger btn-sm" onclick="eliminarObjeto('{{ item.id_objeto }}')">
+                            Eliminar
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8" class="text-center text-muted">No hay objetos registrados aún en la base de datos.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/gestionObjetos.js') }}"></script>
+{% endblock %}

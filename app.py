@@ -57,7 +57,29 @@ def apiLogin():
     return jsonify({"mensaje": "Credenciales incorrectas"}), 401
 
 
-#----------------------------------------EVER-------------------------
+@app.route('/api/objetos/<int:idObjeto>/estado', methods=['PUT'])
+@jwt_required()
+def apiActualizarEstado(idObjeto):
+    """Actualiza el estado de un objeto en la BD."""
+    datos = request.get_json()
+    nuevoEstado = datos.get("estado")
+    if not nuevoEstado:
+        return jsonify({"mensaje": "Estado requerido"}), 400
+
+    actualizado = db.actualizarEstadoObjeto(idObjeto, nuevoEstado)
+    if actualizado:
+        return jsonify({"mensaje": "Estado actualizado correctamente"}), 200
+    return jsonify({"mensaje": "Error al actualizar estado"}), 500
+
+
+@app.route('/api/objetos/<int:idObjeto>', methods=['DELETE'])
+@jwt_required()
+def apiEliminarObjeto(idObjeto):
+    """Elimina un objeto especifico de la BD."""
+    eliminado = db.eliminarObjeto(idObjeto)
+    if eliminado:
+        return jsonify({"mensaje": f"Objeto {idObjeto} eliminado correctamente"}), 200
+    return jsonify({"mensaje": "No se pudo eliminar el objeto"}), 500
 
 
 
