@@ -135,7 +135,41 @@ def crearObjetoExtraviado(descripcion, categoria, tipoReporte, fechaRegistro, es
 
 #-----------------------------SEBAS ORIHUELA-------------------------
 
+def filtrarObjetos(categoria, fechaRegistro, nombreLugar):
+    """Requisito 2: Filtra objetos por categoría, fecha o ubicación."""
+    conexion = None
+    try:
+        conexion = obtenerConexion()
+        cursor = conexion.cursor(dictionary=True)
+        consultaSql = """
+            SELECT r.id_objeto, r.descripcion, r.categoria, r.tipo_reporte,
+                   DATE_FORMAT(r.fecha_registro, '%Y-%m-%d') AS fecha_registro, 
+                   r.estado, u.nombre_lugar AS ubicacion
+            FROM registro_objeto r
+            INNER JOIN ubicacion u ON r.id_ubicacion = u.id_ubicacion
+            WHERE 1=1
+        """
+        parametros = []
+        if categoria:
+            consultaSql += " AND r.categoria = %s"
+            parametros.append(categoria)
+        if fechaRegistro:
+            consultaSql += " AND r.fecha_registro = %s"
+            parametros.append(fechaRegistro)
+        if nombreLugar:
+            consultaSql += " AND u.nombre_lugar = %s"
+            parametros.append(nombreLugar)
 
+        cursor.execute(consultaSql, tuple(parametros))
+        listaFiltrada = cursor.fetchall()
+        cursor.close()
+        return listaFiltrada
+    except Exception as errorFiltro:
+        print(f"Error al filtrar objetos: {errorFiltro}")
+        return []
+    finally:
+        if conexion and conexion.is_connected():
+            conexion.close()
 
 #----------------------------------------NOEMI-------------------------
 def obtenerEstadisticasReportes():
