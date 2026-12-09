@@ -85,7 +85,15 @@ def apiEliminarObjeto(idObjeto):
 
 #-----------------------------SEBAS ORIHUELA-------------------------
 
-
+@app.route('/api/objetos/buscar', methods=['GET'])
+def apiBuscarObjetos():
+    """Retorna los objetos filtrados según los parámetros recibidos."""
+    categoria = request.args.get('categoria', '')
+    fecha = request.args.get('fecha', '')
+    ubicacion = request.args.get('ubicacion', '')
+    
+    resultados = db.filtrarObjetos(categoria, fecha, ubicacion)
+    return jsonify(resultados), 200
 
 #----------------------------------------JAFET-------------------------
 @app.route('/api/objetos', methods=['POST'])
