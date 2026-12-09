@@ -151,12 +151,25 @@ def obtenerEstadisticasReportes():
         resPen = cursor.fetchone()
         cursor.execute("SELECT COUNT(*) AS totalExtraviados FROM registro_objeto WHERE tipo_reporte = 'extraviado';")
         resExt = cursor.fetchone()
+        consultaLugares = """
+            SELECT u.nombre_lugar AS ubicacion,
+                   COUNT(r.id_objeto) AS totalReportes,
+                   (SELECT COUNT(*) FROM registro_objeto r2 WHERE r2.id_ubicacion = u.id_ubicacion AND r2.estado = 'entregado') AS recuperados,
+                   (SELECT COUNT(*) FROM registro_objeto r3 WHERE r3.id_ubicacion = u.id_ubicacion AND r3.estado <> 'entregado') AS pendientes
+            FROM ubicacion u
+            LEFT JOIN registro_objeto r ON u.id_ubicacion = r.id_ubicacion
+            GROUP BY u.id_ubicacion, u.nombre_lugar
+            ORDER BY totalReportes DESC;
+        """
+        cursor.execute(consultaLugares)
+        lugaresConMasReportes = cursor.fetchall()
         cursor.close()
         return {
             "totalRegistros": resTotal["totalRegistros"],
             "totalRecuperados": resRec["totalRecuperados"],
             "totalPendientes": resPen["totalPendientes"],
-            "totalExtraviados": resExt["totalExtraviados"]
+            "totalExtraviados": resExt["totalExtraviados"],
+            "lugares": lugaresConMasReportes
         }
 
     finally:
