@@ -111,7 +111,16 @@ def apiCrearObjeto():
         return jsonify({"mensaje": "Objeto registrado con éxito"}), 201
     return jsonify({"mensaje": "Error al registrar objeto"}), 500
 
-#----------------------------------------NOEMI-------------------------
+#----------------------NOEMI SARAVIA-------------------------
+# --- REPORTES Y ESTADÍSTICAS ---
+@app.route('/api/reportes/estadisticas', methods=['GET'])
+def apiObtenerEstadisticas():
+    """Endpoint con totales y datos agregados para reportes."""
+    estadisticas = db.obtenerEstadisticasReportes()
+    return jsonify(estadisticas), 200
+
+if __name__ == '__main__':
+    app.run(debug=True, port=5000)
 
 
 

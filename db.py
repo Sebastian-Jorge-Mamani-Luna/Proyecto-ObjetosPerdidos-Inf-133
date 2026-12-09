@@ -138,6 +138,60 @@ def crearObjetoExtraviado(descripcion, categoria, tipoReporte, fechaRegistro, es
 
 
 #----------------------------------------NOEMI-------------------------
+def obtenerEstadisticasReportes():
+    """Requisito 5: Obtiene totales, recuperados vs pendientes y reporte agrupado por lugar."""
+    conexion = None
+    try:
+        conexion = obtenerConexion()
+        cursor = conexion.cursor(dictionary=True)
+        
+        cursor.execute("SELECT COUNT(*) AS totalRegistros FROM registro_objeto;")
+        resTotal = cursor.fetchone()
+        total = resTotal["totalRegistros"] if resTotal and resTotal["totalRegistros"] is not None else 0
+        
+        cursor.execute("SELECT COUNT(*) AS totalRecuperados FROM registro_objeto WHERE estado = 'entregado';")
+        resRec = cursor.fetchone()
+        recuperados = resRec["totalRecuperados"] if resRec and resRec["totalRecuperados"] is not None else 0
+        
+        cursor.execute("SELECT COUNT(*) AS totalPendientes FROM registro_objeto WHERE estado <> 'entregado';")
+        resPen = cursor.fetchone()
+        pendientes = resPen["totalPendientes"] if resPen and resPen["totalPendientes"] is not None else 0
+        
+        cursor.execute("SELECT COUNT(*) AS totalExtraviados FROM registro_objeto WHERE tipo_reporte = 'extraviado';")
+        resExt = cursor.fetchone()
+        extraviados = resExt["totalExtraviados"] if resExt and resExt["totalExtraviados"] is not None else 0
 
+        # Consulta SQL Requisito 5 Combinado 
+        consultaLugares = """
+            SELECT u.nombre_lugar AS ubicacion,
+                   COUNT(r.id_objeto) AS totalReportes,
+                   (SELECT COUNT(*) FROM registro_objeto r2 WHERE r2.id_ubicacion = u.id_ubicacion AND r2.estado = 'entregado') AS recuperados,
+                   (SELECT COUNT(*) FROM registro_objeto r3 WHERE r3.id_ubicacion = u.id_ubicacion AND r3.estado <> 'entregado') AS pendientes
+            FROM ubicacion u
+            LEFT JOIN registro_objeto r ON u.id_ubicacion = r.id_ubicacion
+            GROUP BY u.id_ubicacion, u.nombre_lugar
+            ORDER BY totalReportes DESC;
+        """
+        cursor.execute(consultaLugares)
+        lugaresConMasReportes = cursor.fetchall()
+        cursor.close()
 
-
+        return {
+            "totalRegistros": total,
+            "totalRecuperados": recuperados,
+            "totalPendientes": pendientes,
+            "totalExtraviados": extraviados,
+            "lugares": lugaresConMasReportes
+        }
+    except Exception as errorReporte:
+        print(f"Error al generar estadísticas SQL: {errorReporte}")
+        return {
+            "totalRegistros": 0,
+            "totalRecuperados": 0,
+            "totalPendientes": 0,
+            "totalExtraviados": 0,
+            "lugares": []
+        }
+    finally:
+        if conexion and conexion.is_connected():
+            conexion.close()
