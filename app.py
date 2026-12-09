@@ -57,7 +57,29 @@ def apiLogin():
     return jsonify({"mensaje": "Credenciales incorrectas"}), 401
 
 
-#----------------------------------------EVER-------------------------
+@app.route('/api/objetos/<int:idObjeto>/estado', methods=['PUT'])
+@jwt_required()
+def apiActualizarEstado(idObjeto):
+    """Actualiza el estado de un objeto en la BD."""
+    datos = request.get_json()
+    nuevoEstado = datos.get("estado")
+    if not nuevoEstado:
+        return jsonify({"mensaje": "Estado requerido"}), 400
+
+    actualizado = db.actualizarEstadoObjeto(idObjeto, nuevoEstado)
+    if actualizado:
+        return jsonify({"mensaje": "Estado actualizado correctamente"}), 200
+    return jsonify({"mensaje": "Error al actualizar estado"}), 500
+
+
+@app.route('/api/objetos/<int:idObjeto>', methods=['DELETE'])
+@jwt_required()
+def apiEliminarObjeto(idObjeto):
+    """Elimina un objeto especifico de la BD."""
+    eliminado = db.eliminarObjeto(idObjeto)
+    if eliminado:
+        return jsonify({"mensaje": f"Objeto {idObjeto} eliminado correctamente"}), 200
+    return jsonify({"mensaje": "No se pudo eliminar el objeto"}), 500
 
 
 
@@ -66,17 +88,28 @@ def apiLogin():
 
 
 #----------------------------------------JAFET-------------------------
+@app.route('/api/objetos', methods=['POST'])
+@jwt_required()
+def apiCrearObjeto():
+    """Registra un nuevo objeto extraviado o encontrado."""
+    datos = request.get_json()
+    if not datos:
+        return jsonify({"mensaje": "Datos no proporcionados"}), 400
 
-
-
-
-
-
-
-
-
-
-
+    creado = db.crearObjetoExtraviado(
+        datos.get("descripcion"),
+        datos.get("categoria"),
+        datos.get("tipoReporte"),
+        datos.get("fechaRegistro"),
+        datos.get("estado", "reportado"),
+        datos.get("solicitudRecuperacion", None),
+        datos.get("fechaSolicitud", None),
+        datos.get("idPropietario", 1),
+        datos.get("idUbicacion", 1)
+    )
+    if creado:
+        return jsonify({"mensaje": "Objeto registrado con éxito"}), 201
+    return jsonify({"mensaje": "Error al registrar objeto"}), 500
 
 #----------------------------------------NOEMI-------------------------
 

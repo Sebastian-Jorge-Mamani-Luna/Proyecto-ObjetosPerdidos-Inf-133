@@ -1,1 +1,33 @@
 <!-- JAFET -->
+{% extends "base.html" %}
+{% block title %}Iniciar Sesión (Página 1){% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h4 class="mb-0">Acceso al Sistema (JWT)</h4>
+            </div>
+            <div class="card-body">
+                <div id="cajaAlertaError" class="alert alert-danger d-none"></div>
+                <form id="formularioLogin">
+                    <div class="mb-3">
+                        <label for="cajaTextoUsuario" class="form-label">Correo Institucional</label>
+                        <input type="text" class="form-control" id="cajaTextoUsuario" value="admin@unsa.bo" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cajaTextoPassword" class="form-label">Contraseña / Teléfono</label>
+                        <input type="password" class="form-control" id="cajaTextoPassword" value="123456" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+{% endblock %}
