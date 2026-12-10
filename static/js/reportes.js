@@ -1,4 +1,3 @@
-//SEBAS ORIHUELA
 document.addEventListener("DOMContentLoaded", function() {
     fetch("/api/reportes/estadisticas")
     .then(function(respuesta) {

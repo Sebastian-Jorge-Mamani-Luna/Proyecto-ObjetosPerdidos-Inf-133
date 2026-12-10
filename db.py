@@ -1,4 +1,3 @@
-#----------------------------------------SEBASTIAN MAMANI-------------------------
 import os
 import mysql.connector
 from dotenv import load_dotenv
@@ -107,9 +106,8 @@ def eliminarObjeto(idObjeto):
 
 
 
-#----------------------------------------JAFET-------------------------
 def crearObjetoExtraviado(descripcion, categoria, tipoReporte, fechaRegistro, estado, solicitudRecuperacion, fechaSolicitud, idPropietario, idUbicacion):
-    conexion = none
+    conexion = None
     try:
         conexion = obtenerConexion()
         cursor = conexion.cursor()
@@ -133,7 +131,6 @@ def crearObjetoExtraviado(descripcion, categoria, tipoReporte, fechaRegistro, es
         if conexion and conexion.is_connected():
             conexion.close()
 
-#-----------------------------SEBAS ORIHUELA-------------------------
 
 def filtrarObjetos(categoria, fechaRegistro, nombreLugar):
     """Requisito 2: Filtra objetos por categoría, fecha o ubicación."""
@@ -171,7 +168,6 @@ def filtrarObjetos(categoria, fechaRegistro, nombreLugar):
         if conexion and conexion.is_connected():
             conexion.close()
 
-#----------------------------------------NOEMI-------------------------
 def obtenerEstadisticasReportes():
     """Requisito 5: Obtiene totales, recuperados vs pendientes y reporte agrupado por lugar."""
     conexion = None

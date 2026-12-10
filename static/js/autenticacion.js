@@ -1,5 +1,3 @@
-//NOEMI SARAVIA MORALES 
-
 document.addEventListener("DOMContentLoaded", function() {
     var token = localStorage.getItem("tokenJwt");
     var botonAcceder = document.getElementById("botonAcceder");

@@ -1,5 +1,3 @@
-#----------------------------------------SEBASTIAN MAMANI-------------------------
-
 from flask import Flask, request, jsonify, render_template
 from flask_jwt_extended import JWTManager, create_access_token, jwt_required, get_jwt_identity
 import db
@@ -82,9 +80,6 @@ def apiEliminarObjeto(idObjeto):
     return jsonify({"mensaje": "No se pudo eliminar el objeto"}), 500
 
 
-
-#-----------------------------SEBAS ORIHUELA-------------------------
-
 @app.route('/api/objetos/buscar', methods=['GET'])
 def apiBuscarObjetos():
     """Retorna los objetos filtrados según los parámetros recibidos."""
@@ -95,7 +90,7 @@ def apiBuscarObjetos():
     resultados = db.filtrarObjetos(categoria, fecha, ubicacion)
     return jsonify(resultados), 200
 
-#----------------------------------------JAFET-------------------------
+
 @app.route('/api/objetos', methods=['POST'])
 @jwt_required()
 def apiCrearObjeto():
@@ -119,8 +114,7 @@ def apiCrearObjeto():
         return jsonify({"mensaje": "Objeto registrado con éxito"}), 201
     return jsonify({"mensaje": "Error al registrar objeto"}), 500
 
-#----------------------NOEMI SARAVIA-------------------------
-# --- REPORTES Y ESTADÍSTICAS ---
+
 @app.route('/api/reportes/estadisticas', methods=['GET'])
 def apiObtenerEstadisticas():
     """Endpoint con totales y datos agregados para reportes."""

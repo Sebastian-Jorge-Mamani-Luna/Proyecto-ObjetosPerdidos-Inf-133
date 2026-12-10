@@ -1,5 +1,3 @@
-//JAFET
-
 document.addEventListener("DOMContentLoaded", function() {
     var formulario = document.getElementById("formularioLogin");
     if (!formulario) return;
